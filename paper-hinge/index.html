@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Hinge · A pop-up puzzle book for iPhone Duo</title>
+<meta name="description" content="Paper Hinge is a pop-up puzzle book for iPhone Duo. Fold, lean and tip the phone to work the paper scenes on every page.">
+<meta property="og:title" content="Paper Hinge">
+<meta property="og:description" content="A pop-up puzzle book for iPhone Duo. The hinge is the controller.">
+<meta property="og:image" content="https://droneygame.com/paper-hinge/contents.webp">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root {
+    --night: #0a1416;
+    --teal: #10282c;
+    --panel: #132226;
+    --line: #24393c;
+    --paper: #ecd9ae;
+    --ink: #2f1f10;
+    --text: #efe6d2;
+    --muted: #a9a593;
+    --amber: #f0b45a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--text);
+    background:
+      radial-gradient(1200px 520px at 50% -120px, rgba(240,180,90,.22), transparent 70%),
+      linear-gradient(#123034, var(--night) 640px);
+    font: 17px/1.65 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 44px 22px 80px; }
+  a { color: var(--amber); }
+
+  header { display: flex; align-items: center; gap: 20px; }
+  header img { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 8px 28px rgba(0,0,0,.55); flex: none; }
+  h1 { font-size: 42px; line-height: 1.05; margin: 0; letter-spacing: -0.01em; font-style: italic; }
+  .tag { color: var(--amber); margin: 6px 0 0; font-size: 19px; font-style: italic; }
+  .duo {
+    display: inline-block; margin-top: 22px; padding: 7px 14px; border-radius: 999px;
+    background: rgba(240,180,90,.12); border: 1px solid rgba(240,180,90,.45); color: var(--amber);
+    font: 600 14px/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; letter-spacing: .02em;
+  }
+
+  nav { display: flex; gap: 10px; margin: 26px 0 30px; flex-wrap: wrap; }
+  nav a {
+    color: var(--text); text-decoration: none; font: 600 15px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    padding: 10px 16px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line);
+  }
+  nav a:hover { border-color: var(--amber); }
+
+  .hero { margin: 0 0 34px; }
+  .shot {
+    width: 100%; display: block; border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.6), 0 0 0 1px rgba(240,180,90,.15);
+  }
+  .caption { color: var(--muted); font-size: 14px; font-style: italic; text-align: center; margin: 10px 0 0; }
+
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 30px 28px; margin-bottom: 26px; }
+  h2 { font-size: 27px; margin: 0 0 8px; font-style: italic; }
+  h3 { font-size: 18px; margin: 24px 0 4px; color: var(--amber); }
+  p, li { color: var(--text); }
+  .muted { color: var(--muted); font-size: 15px; }
+  ul { padding-left: 22px; margin: 6px 0; }
+  li { margin: 5px 0; }
+
+  .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 6px; }
+  .control { background: #0d1b1e; border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px; text-align: center; }
+  .control svg { width: 46px; height: 46px; }
+  .control b { display: block; margin-top: 6px; font-size: 17px; }
+  .control span { color: var(--muted); font-size: 14px; line-height: 1.45; display: block; margin-top: 2px; }
+
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; display: block; border-radius: 10px; box-shadow: 0 10px 28px rgba(0,0,0,.5); }
+  .gallery figcaption { color: var(--muted); font-size: 14px; font-style: italic; margin-top: 7px; }
+
+  .note {
+    margin: 22px 0 0; padding: 18px 20px; border-radius: 12px;
+    background: var(--paper); color: var(--ink); font-style: italic; text-align: center; font-size: 18px;
+    box-shadow: inset 0 0 30px rgba(120,80,30,.25);
+  }
+  .note small { display: block; font-size: 14px; margin-top: 4px; color: #5a4226; }
+
+  .contact {
+    margin-top: 10px; padding: 14px 16px; border-radius: 12px; background: #0d1b1e; border: 1px dashed var(--line);
+    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  .credit { text-align: center; }
+  .credit p { margin: 4px 0; }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 30px; }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 34px; }
+    header img { width: 68px; height: 68px; border-radius: 16px; }
+    .controls { gap: 8px; }
+    .control { padding: 12px 6px; }
+    .control svg { width: 34px; height: 34px; }
+    .control b { font-size: 15px; }
+    .control span { font-size: 12.5px; }
+    .gallery { grid-template-columns: 1fr; }
+    section { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="Paper Hinge app icon">
+    <div>
+      <h1>Paper Hinge</h1>
+      <p class="tag">A pop-up puzzle book. The hinge is the controller.</p>
+    </div>
+  </header>
+  <span class="duo">Made for iPhone Duo</span>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#pages">Pages</a>
+    <a href="#support">Support</a>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#credits">Credits</a>
+  </nav>
+
+  <div class="hero">
+    <img class="shot" src="contents.webp" alt="The Paper Hinge contents page: an open book with torn-paper hills, a broken paper moon and a list of chapters">
+    <p class="caption">The contents page. The moon fills in as you find its pieces.</p>
+  </div>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>Paper Hinge is a storybook you play by moving the phone itself. A small traveler walks through a night-time world of black paper silhouettes, lantern light and brass clockwork, and every page is a puzzle in the paper. Drawbridges, locks, ferries, shadows, springs and bolts all answer to how you hold the book.</p>
+
+    <div class="controls">
+      <div class="control">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18 L24 32 L42 18" fill="none" stroke="#f0b45a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="32" r="3" fill="#f0b45a"/></svg>
+        <b>Fold</b>
+        <span>Close and open the book to raise, wind, pump and turn.</span>
+      </div>
+      <div class="control">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="none" stroke="#f0b45a" stroke-width="3"/><g stroke="#f0b45a" stroke-width="3" stroke-linecap="round"><line x1="24" y1="6" x2="24" y2="42"/><line x1="6" y1="24" x2="42" y2="24"/><line x1="11" y1="11" x2="37" y2="37"/><line x1="37" y1="11" x2="11" y2="37"/></g><circle cx="24" cy="24" r="3" fill="#f0b45a"/></svg>
+        <b>Lean</b>
+        <span>Tilt left and right to pour, slide and steer.</span>
+      </div>
+      <div class="control">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 L16 12 L24 16 L32 12 L38 38 L24 34 Z" fill="none" stroke="#f0b45a" stroke-width="3" stroke-linejoin="round"/><line x1="24" y1="16" x2="24" y2="34" stroke="#f0b45a" stroke-width="2.5"/></svg>
+        <b>Tip</b>
+        <span>Tip the book toward you or away to cast off, strike and lift.</span>
+      </div>
+    </div>
+
+    <h3>It starts gently and gets hard</h3>
+    <p>The first pages teach one move at a time. By the end, a single page can ask for all three at once, in the right order, with a spring running down while you work.</p>
+
+    <h3>Seven chapters</h3>
+    <p>A Prologue, The Night Road, The River, The Lantern Wood, an Interlude, The Clockwork Town and Between the Pages, followed by an Epilogue that ends the way a book should.</p>
+
+    <h3>The broken moon</h3>
+    <p>Somewhere on every page, at an odd angle or an unlikely lean, hides a piece of the moon. Find them all and the moon on the contents page is whole again. Spend a piece when you are stuck and the brass dials on that page light up to guide you.</p>
+
+    <h3>Hints on the cover</h3>
+    <p>Close the phone and the outside screen shows the book's leather cover. Stuck on a page? Close the book and read the hint scroll there, then open it and try again.</p>
+
+    <div class="note">
+      Be gentle with the hinge. Nothing in this book needs force.
+      <small>Every puzzle is solved with slow, small movements.</small>
+    </div>
+  </section>
+
+  <section id="pages">
+    <h2>A few pages</h2>
+    <div class="gallery">
+      <figure>
+        <img src="cottage.webp" alt="The Locked Cottage: a wooden door with a brass three-ring combination lock" loading="lazy">
+        <figcaption>The Locked Cottage. Three rings, one fold, and each notch has to arrive from the right side.</figcaption>
+      </figure>
+      <figure>
+        <img src="door.webp" alt="The Clockmaker's Door: four crossing brass bolts on an arched door in a clockwork town" loading="lazy">
+        <figcaption>The Clockmaker's Door. Four bolts, and each one is in another one's way.</figcaption>
+      </figure>
+      <figure>
+        <img src="shadow.webp" alt="The Long Shadow: a lantern throws the traveler's shadow onto a painted doorway" loading="lazy">
+        <figcaption>The Long Shadow. Make his shadow fit the doorway, the window and the arch.</figcaption>
+      </figure>
+      <figure>
+        <img src="falls.webp" alt="The Falls: a paper boat waits at the top of a run of waterfalls" loading="lazy">
+        <figcaption>The Falls. Aim, level the boat, then tip the book to cast off.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="support">
+    <h2>Support</h2>
+    <p class="muted">Paper Hinge is a puzzle game for iPhone Duo.</p>
+
+    <h3>Does it work on other iPhones?</h3>
+    <p>No. Paper Hinge reads the iPhone Duo's hinge, so it needs an iPhone Duo. If you bought it on a phone that doesn't fold, Apple handles refunds at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+
+    <h3>The screen blurs while I fold</h3>
+    <p>That is the phone, not the game. For the clearest view while folding, turn on Reduce Motion in Settings, then Accessibility, then Motion. Paper Hinge also keeps the action on the right-hand page, which stays sharpest.</p>
+
+    <h3>Leaning feels off, or something drifts</h3>
+    <p>Double-tap the page to level the tilt. Hold the phone the way you would hold the book, then double-tap.</p>
+
+    <h3>I'm stuck on a page</h3>
+    <p>Close the phone and read the hint on the cover. There are two hints for each page, and the second is stronger. You can also tap the brass plate twice to spend a piece of the moon and light that page's dials.</p>
+
+    <h3>Where is my progress saved?</h3>
+    <p>On your phone. The book reopens to the page you stopped on, with your stars and moon pieces. Deleting the app deletes your progress.</p>
+
+    <h3>I can't hear anything</h3>
+    <p>Check that the ring switch is not set to silent and that your media volume is up. Headphones are worth it.</p>
+
+    <h3>Still stuck, or have an idea for a page?</h3>
+    <p>Email us and include your iOS version and the name of the page.</p>
+    <div class="contact"><a href="mailto:shine_tally.81@icloud.com">shine_tally.81@icloud.com</a></div>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy Policy</h2>
+    <p class="muted">Effective December 9, 2026</p>
+
+    <p>Paper Hinge does not collect any information about you. This policy explains what the app stores and where.</p>
+
+    <h3>What we collect</h3>
+    <p>Nothing. The app has no account, no sign-in, no analytics, no advertising and no tracking. It does not send your data to us or to anyone else.</p>
+
+    <h3>What stays on your phone</h3>
+    <ul>
+      <li>Your progress: the page you are on, your stars and the pieces of the moon you have found.</li>
+      <li>The name you write in the book's bookplate, if you choose to write one.</li>
+    </ul>
+    <p>This information is stored only on your iPhone.</p>
+
+    <h3>The hinge and motion sensors</h3>
+    <p>To play, Paper Hinge reads the hinge angle and the phone's motion while the game is on screen. These readings are used in the moment to move the puzzles and are never recorded or sent anywhere.</p>
+
+    <h3>Other permissions</h3>
+    <p>Paper Hinge does not ask for your location, contacts, photos, camera, microphone or health data.</p>
+
+    <h3>Children</h3>
+    <p>The app collects no personal information from anyone, including children.</p>
+
+    <h3>Deleting your data</h3>
+    <p>Deleting the app removes everything it stored on your phone.</p>
+
+    <h3>Changes</h3>
+    <p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
+
+    <h3>Contact</h3>
+    <div class="contact"><a href="mailto:shine_tally.81@icloud.com">shine_tally.81@icloud.com</a></div>
+  </section>
+
+  <section id="credits" class="credit">
+    <h2>Credits</h2>
+    <p>Music: &ldquo;Signal to Noise&rdquo; by Scott Buckley</p>
+    <p class="muted">Released under <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a> &middot; <a href="https://www.scottbuckley.com.au">www.scottbuckley.com.au</a></p>
+    <p class="muted">With thanks to Scott for sharing his music with the world.</p>
+  </section>
+
+  <footer>Paper Hinge is not affiliated with Apple Inc. iPhone is a trademark of Apple Inc.</footer>
+</main>
+</body>
+</html>
