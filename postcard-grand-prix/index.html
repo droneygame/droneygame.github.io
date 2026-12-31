@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcard Grand Prix · A racing game for iPhone and iPad</title>
+<meta name="description" content="Postcard Grand Prix is a racing game for iPhone and iPad with ten tracks that look like old travel postcards. Tilt to steer, or use your thumb.">
+<meta property="og:title" content="Postcard Grand Prix">
+<meta property="og:description" content="Ten tracks that look like old travel postcards. Tilt to steer, or use your thumb.">
+<meta property="og:image" content="https://droneygame.com/postcard-grand-prix/share.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root { --navy: #27324d; --deep: #1a243a; --paper: #f4e6c3; --cream: #fbf3dd; --red: #a32638; --muted: #5d6478; --line: #d8c59a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--navy); background: var(--deep); font: 17px/1.65 Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 34px 20px 70px; }
+  a { color: var(--red); }
+
+  .card { background: var(--paper) url(paper.webp) center/cover; border-radius: 6px; padding: 14px; box-shadow: 0 18px 44px rgba(0,0,0,.45); margin-bottom: 26px; }
+  .front { position: relative; }
+  .front .shot { width: 100%; height: auto; display: block; border-radius: 2px; }
+  .front .logo { position: absolute; left: 3.5%; top: 5%; width: 38%; max-width: 320px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.5)); }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .line { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 8px 4px; }
+  .line p { margin: 0; font-size: 20px; font-style: italic; }
+  .stamp { flex: none; border: 2px solid var(--red); outline: 1px solid var(--red); outline-offset: 3px; color: var(--red); padding: 5px 12px; margin: 4px; transform: rotate(-2deg);
+    font: 700 14px/1.3 "American Typewriter", "Courier New", monospace; letter-spacing: .08em; text-transform: uppercase; }
+
+  nav { display: flex; gap: 10px; margin: 0 0 26px; flex-wrap: wrap; }
+  nav a { color: var(--cream); text-decoration: none; font: 700 15px/1 "American Typewriter", "Courier New", monospace; padding: 12px 15px; border: 1px solid #55617f; border-radius: 4px; }
+  nav a:hover, nav a:focus-visible { background: var(--cream); color: var(--navy); }
+
+  section.card { padding: 30px 30px 32px; }
+  h2 { font: 700 27px/1.2 "American Typewriter", "Courier New", monospace; color: var(--red); margin: 0 0 10px; }
+  h3 { font-size: 19px; margin: 24px 0 2px; }
+  p { margin: 6px 0 12px; }
+  ul { padding-left: 22px; margin: 6px 0 12px; }
+  li { margin: 5px 0; }
+  .muted { color: var(--muted); font-size: 15.5px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; }
+  th, td { text-align: left; padding: 10px 12px 10px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  th { width: 92px; color: var(--red); font-family: "American Typewriter", "Courier New", monospace; }
+
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
+  .gallery figure { margin: 0; background: #fffaf0; padding: 9px 9px 11px; box-shadow: 0 6px 16px rgba(40,30,10,.28); }
+  .gallery img { width: 100%; height: auto; display: block; }
+  .gallery figcaption { font-size: 15.5px; font-style: italic; margin-top: 8px; padding: 0 3px; }
+  .contact { font: 700 17px/1.4 "American Typewriter", "Courier New", monospace; overflow-wrap: anywhere; }
+  footer { color: #b9c0d2; font-size: 14px; text-align: center; margin-top: 28px; }
+
+  @media (max-width: 640px) {
+    main { padding: 16px 12px 50px; }
+    .card { padding: 9px; }
+    section.card { padding: 24px 19px 26px; }
+    .line { flex-wrap: wrap; padding: 12px 6px 6px; }
+    .line p { font-size: 18px; }
+    .front .logo { width: 46%; }
+    .gallery { grid-template-columns: 1fr; }
+    nav a { padding: 11px 12px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Postcard Grand Prix</h1>
+  <div class="card">
+    <div class="front">
+      <img class="shot" src="riviera.webp" width="1440" height="810" alt="A teal race car chasing another car through a sunny seaside town">
+      <img class="logo" src="title.webp" alt="Postcard Grand Prix">
+    </div>
+    <div class="line">
+      <p>Ten races. Ten places you'd send a postcard from.</p>
+      <span class="stamp">Coming soon</span>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#tracks">Tracks</a>
+    <a href="#support">Support</a>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#credits">Credits</a>
+  </nav>
+
+  <section class="card" id="about">
+    <h2>About</h2>
+    <p>Postcard Grand Prix is a racing game for iPhone and iPad. Hold your phone like a steering wheel and lean into the corners, or stick with your thumb if you'd rather. You start on the Riviera and finish on top of a mountain.</p>
+    <p>Races have a full grid, lights-out starts, slipstreams, tires that wear out and rain on some tracks. Your team boss, Magnus, is on the radio the whole way. He has opinions.</p>
+
+    <h3>Four ways to drive</h3>
+    <table>
+      <tr><th scope="row">Rookie</th><td>Steer with your thumb. The car handles the gas and brakes for corners.</td></tr>
+      <tr><th scope="row">Racer</th><td>Tilt to steer. You brake.</td></tr>
+      <tr><th scope="row">Pro</th><td>Tilt for everything. Lean forward for gas, back to brake.</td></tr>
+      <tr><th scope="row">Legend</th><td>Same as Pro, but you shift the gears too.</td></tr>
+    </table>
+
+    <h3>The garage</h3>
+    <p>You earn stamps for passing cars, clean races and fast laps. Spend them on your engine, tires, battery and brakes. Stamps only come from racing. You can't buy them.</p>
+
+    <h3>What it costs</h3>
+    <p>The first two tracks are free. One purchase unlocks the rest for good, and it works with Family Sharing. There are no ads.</p>
+  </section>
+
+  <section class="card" id="tracks">
+    <h2>A few of the tracks</h2>
+    <div class="gallery">
+      <figure><img src="japan.webp" width="960" height="540" loading="lazy" alt="Cars racing past pink cherry trees with a snowy mountain behind"><figcaption>Japan, in cherry blossom season.</figcaption></figure>
+      <figure><img src="miami.webp" width="960" height="540" loading="lazy" alt="Two cars racing past palm trees and pastel buildings by the water"><figcaption>Miami, along the water.</figcaption></figure>
+      <figure><img src="alps.webp" width="960" height="540" loading="lazy" alt="Two cars heading for a mountain village with autumn trees"><figcaption>The Alps, with hills and banked corners.</figcaption></figure>
+      <figure><img src="frontrange.webp" width="960" height="540" loading="lazy" alt="A teal car driving toward tall red rocks and mountains"><figcaption>The Front Range, red rocks and all.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="support">
+    <h2>Support</h2>
+
+    <h3>The steering pulls to one side</h3>
+    <p>Straight ahead is however you're holding the phone when the lights go out. Hold it the way you want to drive before the start, and keep it there until you're moving.</p>
+
+    <h3>It's too touchy, or not touchy enough</h3>
+    <p>Pause the race and move the Steering sensitivity slider. You can also turn on Steering help there, or drop down a level.</p>
+
+    <h3>Which phones and tablets does it work on?</h3>
+    <p>iPhones and iPads with iOS 17.6 or iPadOS 17.6 or later. It plays in landscape.</p>
+
+    <h3>I bought All Tracks and it isn't unlocked</h3>
+    <p>Tap a locked track, then tap Restore purchase. Use the same Apple Account you bought it with.</p>
+
+    <h3>I can't hear anything</h3>
+    <p>Check that your volume is up and that Sound is on in the pause menu. If the sound drops out after a call or another app, give it a couple of seconds or tap the screen.</p>
+
+    <h3>My phone gets warm</h3>
+    <p>That's normal for a 3D racing game. Turning off Soft focus in the pause menu can help.</p>
+
+    <h3>Something else?</h3>
+    <p>Send us an email with your device, your iOS version and what happened.</p>
+    <p class="contact"><a href="mailto:nearest-tramway.5o@icloud.com?subject=Postcard%20Grand%20Prix">nearest-tramway.5o@icloud.com</a></p>
+  </section>
+
+  <section class="card" id="privacy">
+    <h2>Privacy Policy</h2>
+    <p class="muted">Effective December 31, 2026</p>
+    <p>Postcard Grand Prix has no account of its own, no ads, no analytics and no tracking. We don't run a server that receives your data.</p>
+
+    <h3>What stays on your device</h3>
+    <p>Your best laps, stamps, car upgrades and settings are saved on your device. Deleting the app deletes them.</p>
+
+    <h3>Game Center</h3>
+    <p>If you're signed in to Game Center, your best laps on some tracks go to Apple's leaderboards, where other players can see your Game Center nickname. Apple handles this under its own privacy policy.</p>
+
+    <h3>Purchases</h3>
+    <p>Apple handles the All Tracks purchase. We never see your name or payment details. The game only checks with Apple whether the tracks are unlocked.</p>
+
+    <h3>Fonts</h3>
+    <p>When you're online, the game may load its lettering from Google Fonts. Like any web request, that shares your IP address with Google. The game sends Google nothing about you or how you play.</p>
+
+    <h3>Motion</h3>
+    <p>The game reads how your device is tilted so you can steer. The readings are used in the moment and are never saved or sent anywhere.</p>
+
+    <h3>Other permissions</h3>
+    <p>The game doesn't use your location, contacts, photos, camera or microphone.</p>
+
+    <h3>Children</h3>
+    <p>We don't collect personal information from anyone, including children.</p>
+
+    <h3>If you email us</h3>
+    <p>We use your email address and message only to answer you.</p>
+
+    <h3>Changes</h3>
+    <p>If this policy changes, the new version will be posted here with a new date.</p>
+
+    <h3>Contact</h3>
+    <p class="contact"><a href="mailto:nearest-tramway.5o@icloud.com?subject=Postcard%20Grand%20Prix%20privacy">nearest-tramway.5o@icloud.com</a></p>
+  </section>
+
+  <section class="card" id="credits">
+    <h2>Credits</h2>
+    <p>Tire squeal: &ldquo;Car tire squeal skid loop&rdquo; by Tom Haigh (audible-edge), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, from OpenGameArt.org.</p>
+    <p>Engine loop by domasx2 and start tones by Scribe, both CC0, from OpenGameArt.org.</p>
+  </section>
+
+  <footer>Postcard Grand Prix is not affiliated with Apple Inc. or any racing series. iPhone and iPad are trademarks of Apple Inc.</footer>
+</main>
+</body>
+</html>
